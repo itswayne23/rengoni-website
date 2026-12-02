@@ -43,6 +43,11 @@
                 <i class="bi bi-grid"></i>
                 <span>All Genres</span>
             </router-link>
+
+            <router-link v-if="authState.user?.is_admin" to="/admin" class="rg-side-item text-info" style="--i: 7;">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span>Admin Panel</span>
+            </router-link>
         </nav>
 
         <div class="pt-2">
@@ -107,6 +112,7 @@
             <router-link :to="{ path: '/browse', query: { top: 'reality' } }" class="btn btn-dark text-start" data-bs-dismiss="offcanvas"><i class="bi bi-mic-fill me-2"></i>Reality Shows</router-link>
             <a href="https://rengonitv.com/wp-content/uploads/2026/11/registration_form.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-dark text-start text-warning"><i class="bi bi-trophy-fill me-2"></i>RMA 2026 Form</a>
             <router-link to="/browse" class="btn btn-dark text-start" data-bs-dismiss="offcanvas"><i class="bi bi-grid me-2"></i>All Genres</router-link>
+            <router-link v-if="authState.user?.is_admin" to="/admin" class="btn btn-dark text-start text-info" data-bs-dismiss="offcanvas"><i class="bi bi-shield-lock-fill me-2"></i>Admin Panel</router-link>
             <hr class="border-secondary opacity-25" />
             <button v-if="authState.user" class="btn btn-outline-danger text-start" data-bs-dismiss="offcanvas" @click="handleLogout">
                 <i class="bi bi-box-arrow-right me-2"></i>Sign Out ({{ authState.user.name }})

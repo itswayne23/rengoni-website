@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Episode;
 use App\Models\Program;
+use App\Models\SiteSetting;
 use App\Models\User;
 use App\Models\WatchHistory;
 use App\Models\Watchlist;
@@ -20,17 +21,44 @@ class RengoniSeeder extends Seeder
             [
                 'name' => 'Aarav Boruah',
                 'password' => Hash::make('password'),
+                'is_admin' => false,
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'admin@rengonitv.com'],
+            [
+                'name' => 'Rengoni Admin',
+                'password' => Hash::make('admin123'),
+                'is_admin' => true,
             ]
         );
 
         $categories = [
-            ['name' => 'Drama & Serials', 'slug' => 'drama-serials', 'icon' => 'bi-film', 'sort_order' => 1],
-            ['name' => 'Comedy & Satire', 'slug' => 'comedy-satire', 'icon' => 'bi-emoji-laughing', 'sort_order' => 2],
-            ['name' => 'Reality & Talent', 'slug' => 'reality-talent', 'icon' => 'bi-mic', 'sort_order' => 3],
-            ['name' => 'Bihu & Music', 'slug' => 'bihu-music', 'icon' => 'bi-music-note-beamed', 'sort_order' => 4],
-            ['name' => 'Thriller & Crime', 'slug' => 'thriller-crime', 'icon' => 'bi-shield-exclamation', 'sort_order' => 5],
-            ['name' => 'Devotional', 'slug' => 'devotional', 'icon' => 'bi-brightness-high', 'sort_order' => 6],
+            ['name' => 'Drama & Serials', 'slug' => 'drama-serials', 'icon' => 'bi-film', 'top_group' => 'serials', 'sort_order' => 1],
+            ['name' => 'Comedy & Satire', 'slug' => 'comedy-satire', 'icon' => 'bi-emoji-laughing', 'top_group' => 'serials', 'sort_order' => 2],
+            ['name' => 'Reality & Talent', 'slug' => 'reality-talent', 'icon' => 'bi-mic', 'top_group' => 'reality', 'sort_order' => 3],
+            ['name' => 'Bihu & Music', 'slug' => 'bihu-music', 'icon' => 'bi-music-note-beamed', 'top_group' => 'reality', 'sort_order' => 4],
+            ['name' => 'Thriller & Crime', 'slug' => 'thriller-crime', 'icon' => 'bi-shield-exclamation', 'top_group' => 'serials', 'sort_order' => 5],
+            ['name' => 'Devotional', 'slug' => 'devotional', 'icon' => 'bi-brightness-high', 'top_group' => 'serials', 'sort_order' => 6],
         ];
+
+        $defaultSettings = [
+            'rma_enabled' => '1',
+            'rma_badge' => 'RMA 2025/26',
+            'rma_status' => 'Official Registration Open',
+            'rma_title' => 'Rengoni Music Awards (RGMA) 2025/26',
+            'rma_description' => "Download the official RMA / RGMA registration form from Rengoni TV to submit your entries for Assam's premier music awards.",
+            'rma_pdf_url' => 'https://rengonitv.com/wp-content/uploads/2026/11/registration_form.pdf',
+            'speed_trending' => '46',
+            'speed_new_releases' => '34',
+            'speed_serials' => '58',
+            'speed_comedy' => '16',
+            'speed_reality' => '32',
+        ];
+        foreach ($defaultSettings as $k => $v) {
+            SiteSetting::firstOrCreate(['key' => $k], ['value' => $v]);
+        }
 
         $catMap = [];
         foreach ($categories as $cat) {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Program;
+use App\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -71,6 +72,7 @@ class CatalogController extends Controller
             'movies' => $movies,
             'music_and_shorts' => $musicAndShorts,
             'categories' => $categories,
+            'settings' => SiteSetting::getAllMap(),
             'continue_watching' => $continueWatching,
             'watchlist_ids' => $watchlistIds,
         ]);
@@ -89,10 +91,8 @@ class CatalogController extends Controller
         }
 
         if ($top = $request->query('top')) {
-            if ($top === 'serials') {
-                $query->whereHas('category', fn ($q) => $q->whereIn('slug', ['drama-serials', 'comedy-satire', 'thriller-crime', 'devotional']));
-            } elseif ($top === 'reality') {
-                $query->whereHas('category', fn ($q) => $q->whereIn('slug', ['reality-talent', 'bihu-music']));
+            if (in_array($top, ['serials', 'reality'], true)) {
+                $query->whereHas('category', fn ($q) => $q->where('top_group', $top));
             }
         }
 

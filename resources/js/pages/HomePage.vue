@@ -57,7 +57,10 @@
                 </div>
 
                 <!-- Rengoni Music Awards (RMA / RGMA 2025-26) Registration Section -->
-                <section class="rg-rma-card p-3 p-md-4 rounded-4 mb-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                <section
+                    v-if="data.settings?.rma_enabled !== '0'"
+                    class="rg-rma-card p-3 p-md-4 rounded-4 mb-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3"
+                >
                     <div class="d-flex align-items-start align-items-md-center gap-3">
                         <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
                              style="width: 52px; height: 52px; background: linear-gradient(135deg, #f5b82e 0%, #e50949 100%); color: #fff;">
@@ -65,17 +68,17 @@
                         </div>
                         <div>
                             <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.7rem;">RMA 2025/26</span>
-                                <span class="text-warning small fw-semibold">Official Registration Open</span>
+                                <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.7rem;">{{ data.settings?.rma_badge || 'RMA 2025/26' }}</span>
+                                <span class="text-warning small fw-semibold">{{ data.settings?.rma_status || 'Official Registration Open' }}</span>
                             </div>
-                            <h2 class="h5 fw-bold text-white mb-1">Rengoni Music Awards (RGMA) 2025/26</h2>
+                            <h2 class="h5 fw-bold text-white mb-1">{{ data.settings?.rma_title || 'Rengoni Music Awards (RGMA) 2025/26' }}</h2>
                             <p class="text-secondary small mb-0">
-                                Download the official RMA / RGMA registration form from Rengoni TV to submit your entries for Assam's premier music awards.
+                                {{ data.settings?.rma_description || "Download the official RMA / RGMA registration form from Rengoni TV to submit your entries for Assam's premier music awards." }}
                             </p>
                         </div>
                     </div>
                     <a
-                        href="https://rengonitv.com/wp-content/uploads/2026/11/registration_form.pdf"
+                        :href="data.settings?.rma_pdf_url || 'https://rengonitv.com/wp-content/uploads/2026/11/registration_form.pdf'"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="btn btn-rg-primary px-4 py-2 d-inline-flex align-items-center gap-2 align-self-start align-self-lg-center flex-shrink-0"
@@ -90,7 +93,7 @@
                     title="Trending In Assam Today"
                     :items="data.trending"
                     :ranked="true"
-                    :duration="46"
+                    :duration="Number(data.settings?.speed_trending) || 46"
                     :viewAllTo="{ path: '/browse', query: { sort: 'popular' } }"
                 />
 
@@ -99,7 +102,7 @@
                     v-if="activeTop !== 'reality'"
                     title="New Releases"
                     :items="data.new_releases"
-                    :duration="34"
+                    :duration="Number(data.settings?.speed_new_releases) || 34"
                     :reverse="true"
                     :viewAllTo="{ path: '/browse', query: { sort: 'latest' } }"
                 />
@@ -107,14 +110,14 @@
                     v-if="activeTop !== 'reality'"
                     title="Popular TV Serials & Dramas"
                     :items="data.shows"
-                    :duration="58"
+                    :duration="Number(data.settings?.speed_serials) || 58"
                     :viewAllTo="{ path: '/browse', query: { top: 'serials', category: 'drama-serials' } }"
                 />
                 <ContentRail
                     v-if="activeTop !== 'reality'"
                     title="Comedy & Thriller Serials"
                     :items="data.movies"
-                    :duration="16"
+                    :duration="Number(data.settings?.speed_comedy) || 16"
                     :reverse="true"
                     :viewAllTo="{ path: '/browse', query: { top: 'serials', category: 'comedy-satire' } }"
                 />
@@ -122,7 +125,7 @@
                     v-if="activeTop !== 'serials'"
                     title="Reality Shows & Music"
                     :items="data.music_and_shorts"
-                    :duration="32"
+                    :duration="Number(data.settings?.speed_reality) || 32"
                     :viewAllTo="{ path: '/browse', query: { top: 'reality' } }"
                 />
             </div>
@@ -147,17 +150,12 @@ const data = reactive({
     movies: [],
     music_and_shorts: [],
     categories: [],
+    settings: {},
 });
 
-const serialSlugs = new Set(['drama-serials', 'comedy-satire', 'thriller-crime', 'devotional']);
-const realitySlugs = new Set(['reality-talent', 'bihu-music']);
-
 const visibleCategories = computed(() => {
-    if (activeTop.value === 'serials') {
-        return data.categories.filter((c) => serialSlugs.has(c.slug));
-    }
-    if (activeTop.value === 'reality') {
-        return data.categories.filter((c) => realitySlugs.has(c.slug));
+    if (activeTop.value === 'serials' || activeTop.value === 'reality') {
+        return data.categories.filter((c) => (c.top_group || 'serials') === activeTop.value);
     }
     return data.categories;
 });

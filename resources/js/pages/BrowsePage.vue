@@ -107,12 +107,10 @@ const filters = reactive({
     sort: 'popular',
 });
 
-const serialSlugs = new Set(['drama-serials', 'comedy-satire', 'thriller-crime', 'devotional']);
-const realitySlugs = new Set(['reality-talent', 'bihu-music']);
-
 const visibleCategories = computed(() => {
-    if (filters.top === 'serials') return categories.value.filter((c) => serialSlugs.has(c.slug));
-    if (filters.top === 'reality') return categories.value.filter((c) => realitySlugs.has(c.slug));
+    if (filters.top === 'serials' || filters.top === 'reality') {
+        return categories.value.filter((c) => (c.top_group || 'serials') === filters.top);
+    }
     return categories.value;
 });
 

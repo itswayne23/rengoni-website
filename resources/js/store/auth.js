@@ -105,10 +105,11 @@ export async function apiFetch(url, options = {}) {
         return handleStaticApi(url);
     }
 
+    const isFormData = options.body instanceof FormData;
     const headers = {
         Accept: 'application/json',
         'X-CSRF-TOKEN': getCsrfToken(),
-        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
         ...(options.headers || {}),
     };
 

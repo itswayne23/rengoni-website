@@ -908,6 +908,13 @@ h1, h2, h3, h4, h5, .font-display {
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, box-shadow 0.38s ease;
 }
 
+/* Ensure Bootstrap dark selects never render a second native arrow */
+.form-select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
 /* Footer */
 .rg-footer {
     background: #07070a;
