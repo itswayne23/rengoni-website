@@ -100,6 +100,7 @@
                     title="New Releases"
                     :items="data.new_releases"
                     :duration="34"
+                    :reverse="true"
                     :viewAllTo="{ path: '/browse', query: { sort: 'latest' } }"
                 />
                 <ContentRail
