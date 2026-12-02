@@ -193,6 +193,10 @@ class AdminController extends Controller
 
     public function settingsUpdate(Request $request): JsonResponse
     {
+        $request->validate([
+            'rma_pdf_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)/i'],
+        ]);
+
         $keys = [
             'rma_enabled', 'rma_badge', 'rma_status', 'rma_title',
             'rma_description', 'rma_pdf_url',
@@ -263,9 +267,9 @@ class AdminController extends Controller
             'release_year' => ['required', 'integer', 'min:1980', 'max:2100'],
             'age_rating' => ['nullable', 'string', 'max:20'],
             'air_schedule' => ['nullable', 'string', 'max:100'],
-            'poster_url' => [$ignoreId ? 'nullable' : 'required_without:poster_file', 'nullable', 'string', 'max:500'],
-            'backdrop_url' => ['nullable', 'string', 'max:500'],
-            'youtube_playlist_url' => ['nullable', 'string', 'max:500'],
+            'poster_url' => [$ignoreId ? 'nullable' : 'required_without:poster_file', 'nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)/i'],
+            'backdrop_url' => ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/)/i'],
+            'youtube_playlist_url' => ['nullable', 'string', 'max:500', 'regex:/^https?:\/\//i'],
             'poster_file' => ['nullable', 'image', 'max:5120'],
             'is_featured' => ['nullable', 'boolean'],
             'is_trending' => ['nullable', 'boolean'],

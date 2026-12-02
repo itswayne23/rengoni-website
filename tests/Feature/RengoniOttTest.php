@@ -123,5 +123,20 @@ class RengoniOttTest extends TestCase
             ->postJson('/api/admin/settings', ['rma_badge' => 'RMA 2026 TEST'])
             ->assertStatus(200)
             ->assertJsonPath('settings.rma_badge', 'RMA 2026 TEST');
+
+        $this->actingAs($admin)
+            ->postJson('/api/admin/settings', ['rma_pdf_url' => 'javascript:alert(1)'])
+            ->assertStatus(422);
+
+        $this->actingAs($admin)
+            ->postJson('/api/admin/programs', [
+                'title' => 'Bad URL Test',
+                'category_id' => $categoryId,
+                'type' => 'show',
+                'release_year' => 2026,
+                'poster_url' => 'javascript:alert(1)',
+                'synopsis' => 'Should be rejected.',
+            ])
+            ->assertStatus(422);
     }
 }

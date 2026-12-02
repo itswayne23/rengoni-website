@@ -12,8 +12,8 @@ Route::prefix('api')->group(function () {
     Route::get('/programs/{slug}', [CatalogController::class, 'show']);
 
     Route::get('/auth/user', [AuthController::class, 'user']);
-    Route::post('/auth/login', [AuthController::class, 'login']);
-    Route::post('/auth/register', [AuthController::class, 'register']);
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
+    Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 
     Route::middleware('auth')->group(function () {
