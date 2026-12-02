@@ -60,5 +60,6 @@
 </template>
 
 <script setup>
-const baseUrl = import.meta.env.BASE_URL || '/';
+import { appBaseUrl } from '../store/auth';
+const baseUrl = appBaseUrl;
 </script>

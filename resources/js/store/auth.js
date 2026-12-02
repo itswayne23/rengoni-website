@@ -1,5 +1,9 @@
 import { reactive } from 'vue';
 
+export const appBaseUrl = window.location.hostname.endsWith('github.io')
+    ? '/rengoni-website/'
+    : '/';
+
 export const authState = reactive({
     user: null,
     watchlistIds: [],
@@ -26,8 +30,7 @@ export function getCsrfToken() {
 let staticCatalogPromise = null;
 async function loadStaticCatalog() {
     if (!staticCatalogPromise) {
-        const base = import.meta.env.BASE_URL || '/';
-        staticCatalogPromise = fetch(`${base}data/catalog.json`).then((r) => r.json());
+        staticCatalogPromise = fetch(`${appBaseUrl}data/catalog.json`).then((r) => r.json());
     }
     return staticCatalogPromise;
 }

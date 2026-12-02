@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { appBaseUrl } from './store/auth';
 import BrowsePage from './pages/BrowsePage.vue';
 import HomePage from './pages/HomePage.vue';
 import MyListPage from './pages/MyListPage.vue';
@@ -15,7 +16,7 @@ const routes = [
 ];
 
 export default createRouter({
-    history: createWebHistory(import.meta.env.BASE_URL || '/'),
+    history: createWebHistory(appBaseUrl),
     routes,
     scrollBehavior() {
         return { top: 0 };

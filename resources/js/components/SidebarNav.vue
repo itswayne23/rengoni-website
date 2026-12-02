@@ -117,10 +117,10 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
-import { authState, logoutUser, openAuthModal } from '../store/auth';
+import { appBaseUrl, authState, logoutUser, openAuthModal } from '../store/auth';
 
 const router = useRouter();
-const baseUrl = import.meta.env.BASE_URL || '/';
+const baseUrl = appBaseUrl;
 
 async function handleLogout() {
     await logoutUser();
