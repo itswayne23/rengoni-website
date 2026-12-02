@@ -1,0 +1,917 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+    --rg-bg: #0a0a0e;
+    --rg-bg-elevated: #14141c;
+    --rg-bg-card: #1a1a24;
+    --rg-border: rgba(255, 255, 255, 0.08);
+    --rg-text: #f5f5f8;
+    --rg-text-muted: #9ea1b3;
+    --rg-crimson: #e50949;
+    --rg-purple: #8b2cf5;
+    --rg-gold: #f5b82e;
+    --rg-gradient: linear-gradient(135deg, #e50949 0%, #8b2cf5 100%);
+    --rg-sidebar-w: 76px;
+}
+
+html, body {
+    background-color: var(--rg-bg);
+    color: var(--rg-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, .font-display {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--rg-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: #282838;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3e3e56;
+}
+
+/* Main Content Offset for Desktop Left Sidebar */
+.rg-page-pad {
+    padding-top: 78px;
+}
+@media (min-width: 992px) {
+    .rg-main-shell {
+        padding-left: var(--rg-sidebar-w);
+    }
+    .rg-page-pad {
+        padding-top: 28px;
+    }
+}
+
+/* SonyLIV Left Expandable Sidebar */
+.rg-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--rg-sidebar-w);
+    background: linear-gradient(90deg, rgba(8, 8, 12, 0.96) 0%, rgba(8, 8, 12, 0.72) 75%, rgba(8, 8, 12, 0) 100%);
+    z-index: 1045;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 0 1.25rem;
+    transition: width 0.36s cubic-bezier(0.16, 1, 0.3, 1), background 0.36s ease;
+    overflow: hidden;
+}
+.rg-sidebar:hover {
+    width: 320px;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 12, 0.98) 0%,
+        rgba(8, 8, 12, 0.92) 48%,
+        rgba(8, 8, 12, 0.65) 78%,
+        rgba(8, 8, 12, 0) 100%
+    );
+}
+.rg-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.25rem 0 1.25rem 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.rg-logo-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.97);
+    padding: 3px 6px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+.rg-logo-img {
+    height: 26px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+.rg-sidebar-brand-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rg-sidebar:hover .rg-sidebar-brand-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.rg-side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex: 1;
+    margin-top: 0.4rem;
+}
+.rg-side-item {
+    display: flex;
+    align-items: center;
+    gap: 1.05rem;
+    padding: 0.62rem 1rem 0.62rem 24px;
+    color: rgba(255, 255, 255, 0.52);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.94rem;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+.rg-side-item i {
+    font-size: 1.18rem;
+    min-width: 24px;
+    text-align: center;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease;
+}
+.rg-side-item span {
+    opacity: 0;
+    transform: translateX(-14px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 18ms);
+}
+.rg-sidebar:hover .rg-side-item {
+    color: rgba(255, 255, 255, 0.78);
+}
+.rg-sidebar:hover .rg-side-item span {
+    opacity: 1;
+    transform: translateX(0);
+}
+.rg-side-item:hover {
+    color: #fff;
+}
+.rg-side-item:hover i {
+    transform: scale(1.12);
+    color: #fff;
+}
+.rg-side-item.router-link-exact-active,
+.rg-side-item.active {
+    color: #fff;
+    font-weight: 600;
+}
+.rg-side-item.router-link-exact-active i,
+.rg-side-item.active i {
+    color: #fff;
+}
+
+/* Mobile Top Header */
+.rg-mobile-header {
+    background: rgba(10, 10, 14, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rg-border);
+    z-index: 1035;
+}
+
+/* Buttons */
+.btn-rg-primary {
+    background: var(--rg-gradient);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.65rem 1.45rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(229, 9, 73, 0.35);
+}
+.btn-rg-primary:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(229, 9, 73, 0.5);
+}
+.btn-rg-white {
+    background: #ffffff;
+    color: #0e0e14;
+    border: none;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: transform 0.18s, background-color 0.18s;
+}
+.btn-rg-white:hover {
+    background: #f0f0f5;
+    color: #0e0e14;
+    transform: translateY(-1px);
+}
+.btn-rg-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 0.65rem 1.25rem;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.btn-rg-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+/* Hero Carousel with Ken Burns Animation */
+.rg-hero {
+    position: relative;
+    min-height: 76vh;
+    max-height: 760px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+.rg-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 22%;
+    animation: rgKenBurns 14s ease-in-out infinite alternate;
+}
+@keyframes rgKenBurns {
+    0% { transform: scale(1.0); }
+    100% { transform: scale(1.07); }
+}
+.rg-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(10, 10, 14, 0.96) 0%, rgba(10, 10, 14, 0.72) 45%, rgba(10, 10, 14, 0.15) 100%),
+        linear-gradient(0deg, var(--rg-bg) 0%, rgba(10, 10, 14, 0.55) 28%, transparent 65%);
+}
+.rg-hero-content {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 2.75rem;
+    padding-top: 5rem;
+    max-width: 560px;
+    animation: rgFadeUp 0.45s ease-out;
+}
+.rg-hero-desc {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.rg-hero-dots {
+    position: relative;
+    z-index: 3;
+    padding-bottom: 2.75rem;
+}
+.rg-hero-dot {
+    width: 8px;
+    height: 6px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+.rg-hero-dot.active {
+    width: 38px;
+    background: rgba(255, 255, 255, 0.25);
+}
+.rg-hero-dot.active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    border-radius: 999px;
+    transform-origin: left;
+    animation: rgDotFill 6.5s linear forwards;
+}
+@keyframes rgDotFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+.rg-hero-arrow {
+    position: absolute;
+    top: 46%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(10, 10, 14, 0.55);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.25s ease, background-color 0.2s ease;
+}
+.rg-hero:hover .rg-hero-arrow {
+    opacity: 1;
+}
+.rg-hero-arrow:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.rg-hero-arrow.prev { left: 20px; }
+.rg-hero-arrow.next { right: 20px; }
+@keyframes rgFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.rg-hero-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 0.75rem;
+}
+.rg-badge-meta {
+    background: rgba(255, 255, 255, 0.12);
+    color: #e4e5ef;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+}
+
+/* Hero Thumbnail Switcher */
+.rg-hero-thumbs {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    padding-bottom: 3.5rem;
+}
+.rg-hero-thumb {
+    width: 112px;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    opacity: 0.6;
+    transition: all 0.25s ease;
+    background: #14141d;
+}
+.rg-hero-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rg-hero-thumb:hover,
+.rg-hero-thumb.active {
+    opacity: 1;
+    border-color: var(--rg-gold);
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+}
+.rg-hero-thumb.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--rg-gradient);
+    animation: rgThumbProgress 6.5s linear infinite;
+}
+@keyframes rgThumbProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+/* RMA Showcase Shine Sweep */
+.rg-rma-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(105deg, rgba(245, 184, 46, 0.16) 0%, rgba(229, 9, 73, 0.16) 52%, rgba(18, 18, 28, 0.96) 100%);
+    border: 1px solid rgba(245, 184, 46, 0.35);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.rg-rma-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 42px rgba(229, 9, 73, 0.18);
+}
+.rg-rma-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transform: skewX(-20deg);
+    animation: rgShine 5.5s infinite;
+    pointer-events: none;
+}
+@keyframes rgShine {
+    0%, 70% { left: -75%; }
+    100% { left: 135%; }
+}
+
+/* Floating OTT Toast & Back-to-Top */
+.rg-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1080;
+    background: rgba(24, 24, 36, 0.96);
+    border: 1px solid rgba(245, 184, 46, 0.45);
+    color: #fff;
+    padding: 0.7rem 1.15rem;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    animation: rgFadeUp 0.25s ease-out;
+}
+.rg-scroll-top {
+    position: fixed;
+    bottom: 24px;
+    left: 96px;
+    z-index: 1030;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(24, 24, 36, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.rg-scroll-top:hover {
+    background: var(--rg-crimson);
+    border-color: var(--rg-crimson);
+    transform: translateY(-2px);
+}
+
+/* Content Rails */
+.rg-rail-section {
+    position: relative;
+    margin-bottom: 2.2rem;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rg-rail-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.rg-rail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+.rg-rail-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.rg-rail-section:hover .rg-rail-dots {
+    opacity: 1;
+}
+.rg-rail-dash {
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+.rg-rail-dash.active {
+    width: 22px;
+    background: #fff;
+}
+.rg-rail-title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #fff;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+}
+.rg-rail-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    transition: color 0.35s ease;
+}
+.rg-explore-text {
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #38bdf8;
+    transform: translateX(-14px);
+    transition:
+        max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-left: 0;
+}
+.rg-explore-arrow {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.85);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+.rg-rail-title-link:hover .rg-explore-text {
+    max-width: 105px;
+    opacity: 1;
+    transform: translateX(0);
+    margin-left: 0.5rem;
+}
+.rg-rail-title-link:hover .rg-explore-arrow {
+    transform: translateX(5px);
+    color: #38bdf8;
+}
+.rg-rail-wrapper {
+    position: relative;
+}
+.rg-marquee-viewport {
+    overflow-x: hidden;
+    overflow-y: visible;
+    /* Extra vertical room so SonyLIV expanded hover cards never clip */
+    padding: 1.5rem 0 5.5rem;
+    margin: -1.1rem 0 -4.5rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+.rg-marquee-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    will-change: transform;
+    animation: rgMarqueeLeft var(--rg-duration, 42s) linear infinite;
+}
+.rg-marquee-track .rg-card-slot {
+    margin-right: 1rem;
+}
+.rg-marquee-track.is-reverse {
+    animation-name: rgMarqueeRight;
+}
+.rg-rail-wrapper:hover .rg-marquee-track {
+    animation-play-state: paused;
+}
+@keyframes rgMarqueeLeft {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes rgMarqueeRight {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+.rg-rail-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    /* Extra vertical room so SonyLIV expanded hover cards never clip */
+    padding: 1.5rem 0.5rem 5.5rem;
+    margin: -1.1rem -0.5rem -4.5rem;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 95%, transparent 100%);
+}
+.rg-rail-track::-webkit-scrollbar {
+    display: none;
+}
+.rg-rail-arrow {
+    position: absolute;
+    top: 38%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 76px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(10, 10, 14, 0.72);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    opacity: 0;
+    transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+    cursor: pointer;
+}
+.rg-rail-wrapper:hover .rg-rail-arrow {
+    opacity: 1;
+}
+.rg-rail-arrow:hover {
+    background: rgba(229, 9, 73, 0.88);
+    border-color: transparent;
+    transform: translateY(-50%) scale(1.05);
+}
+.rg-rail-arrow.prev { left: 4px; }
+.rg-rail-arrow.next { right: 4px; }
+
+/* SonyLIV Card + Expanded Hover Preview */
+.rg-card-slot {
+    flex: 0 0 185px;
+    position: relative;
+    z-index: 1;
+    transition: z-index 0s 0.25s;
+}
+@media (min-width: 992px) {
+    .rg-card-slot {
+        flex: 0 0 202px;
+    }
+}
+.rg-card-slot:hover {
+    z-index: 45;
+    transition: z-index 0s 0s;
+}
+.rg-card-slot.is-ranked {
+    flex: 0 0 218px;
+    padding-left: 28px;
+}
+@media (min-width: 992px) {
+    .rg-card-slot.is-ranked {
+        flex: 0 0 234px;
+    }
+}
+
+.rg-rank-number {
+    position: absolute;
+    left: -4px;
+    bottom: 22px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 5.5rem;
+    line-height: 0.78;
+    color: #0a0a0e;
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.78);
+    text-shadow: 0 10px 28px rgba(0, 0, 0, 0.95);
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.2s ease;
+}
+.rg-card-slot:hover .rg-rank-number {
+    opacity: 0.2;
+}
+
+.rg-card {
+    background: var(--rg-bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--rg-border);
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.rg-card-poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #14141d;
+}
+.rg-card-poster.is-landscape {
+    aspect-ratio: 16 / 9;
+    background: #0d0d14;
+}
+.rg-card-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rg-card-poster.is-landscape img {
+    object-fit: contain;
+}
+.rg-card-bottom-ribbon {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #5a189a 0%, #9d174d 100%);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.25rem 0.4rem;
+}
+
+/* SonyLIV Floating Hover Card */
+.rg-hover-panel {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    width: 300px;
+    background: #1e1e2b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.9);
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    z-index: 50;
+}
+.rg-card-slot:first-child .rg-hover-panel {
+    left: 0;
+    transform: translateX(0) scale(0.9);
+}
+.rg-card-slot:first-child:hover .rg-hover-panel {
+    transform: translateX(0) scale(1);
+}
+.rg-card-slot:last-child .rg-hover-panel {
+    left: auto;
+    right: 0;
+    transform: translateX(0) scale(0.9);
+}
+.rg-card-slot:last-child:hover .rg-hover-panel {
+    transform: translateX(0) scale(1);
+}
+
+/* Grid cards (Browse / My List): anchor hover panel to left edge so it never clips under sidebar */
+.row .rg-card-slot .rg-hover-panel {
+    left: 0;
+    transform: translateX(0) scale(0.92);
+}
+.row .rg-card-slot:hover .rg-hover-panel {
+    transform: translateX(0) scale(1);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+    .rg-card-slot:hover .rg-hover-panel {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) scale(1);
+    }
+}
+.rg-hover-backdrop {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #12121a;
+}
+.rg-hover-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rg-hover-backdrop-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, #1e1e2b 100%);
+}
+.rg-hover-body {
+    padding: 0.75rem 1rem 1rem;
+}
+.rg-hover-synopsis {
+    font-size: 0.78rem;
+    color: #c2c4d4;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Landscape Card (Continue Watching / Episodes) */
+.rg-card-wide {
+    flex: 0 0 290px;
+    background: var(--rg-bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--rg-border);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+}
+.rg-card-wide:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 184, 46, 0.55);
+}
+.rg-card-wide-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+.rg-card-wide-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rg-progress-track {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+.rg-progress-fill {
+    height: 100%;
+    background: var(--rg-gradient);
+}
+
+/* Category Chips */
+.rg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 1rem;
+    border-radius: 999px;
+    background: var(--rg-bg-card);
+    border: 1px solid var(--rg-border);
+    color: var(--rg-text-muted);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+.rg-chip:hover,
+.rg-chip.active {
+    background: var(--rg-gradient);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* Skeleton Shimmer */
+.rg-skeleton {
+    background: linear-gradient(90deg, #161620 25%, #222232 50%, #161620 75%);
+    background-size: 200% 100%;
+    animation: rgShimmer 1.4s infinite;
+    border-radius: 12px;
+}
+@keyframes rgShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Video Player Container */
+.rg-player-shell {
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--rg-border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* Page Route Transition & Global Smoothness */
+.rg-page-enter-active,
+.rg-page-leave-active {
+    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rg-page-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+}
+.rg-page-leave-to {
+    opacity: 0;
+}
+
+/* Hover spotlight: gently dim sibling cards in track when hovering one */
+.rg-rail-track:hover .rg-card-slot:not(:hover) .rg-card {
+    opacity: 0.72;
+    transform: scale(0.985);
+}
+.rg-rail-track .rg-card-slot .rg-card {
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, box-shadow 0.38s ease;
+}
+
+/* Footer */
+.rg-footer {
+    background: #07070a;
+    border-top: 1px solid var(--rg-border);
+    padding: 3.5rem 0 2rem;
+    margin-top: 4rem;
+}

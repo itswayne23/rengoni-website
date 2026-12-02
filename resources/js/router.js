@@ -1,0 +1,23 @@
+import { createRouter, createWebHistory } from 'vue-router';
+import BrowsePage from './pages/BrowsePage.vue';
+import HomePage from './pages/HomePage.vue';
+import MyListPage from './pages/MyListPage.vue';
+import ProgramDetailPage from './pages/ProgramDetailPage.vue';
+import WatchPage from './pages/WatchPage.vue';
+
+const routes = [
+    { path: '/', name: 'home', component: HomePage },
+    { path: '/browse', name: 'browse', component: BrowsePage },
+    { path: '/program/:slug', name: 'program-detail', component: ProgramDetailPage },
+    { path: '/watch/:slug', name: 'watch', component: WatchPage },
+    { path: '/my-list', name: 'my-list', component: MyListPage },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
+];
+
+export default createRouter({
+    history: createWebHistory(import.meta.env.BASE_URL || '/'),
+    routes,
+    scrollBehavior() {
+        return { top: 0 };
+    },
+});
